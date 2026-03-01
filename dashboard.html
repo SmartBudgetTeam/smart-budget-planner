@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>💰 Smart Budget Planner</h2>
+            </div>
+            <div class="nav-user">
+                <span id="welcomeUser">Welcome, User</span>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Summary Cards Section -->
+        <div class="summary-section">
+            <h2>Financial Overview - <span id="currentMonth"></span></h2>
+            
+            <div class="summary-cards">
+                <!-- Income Card -->
+                <div class="card card-income">
+                    <div class="card-icon">📈</div>
+                    <div class="card-content">
+                        <h3>Total Income</h3>
+                        <p class="card-amount" id="totalIncome">₹0.00</p>
+                    </div>
+                </div>
+
+                <!-- Expenses Card -->
+                <div class="card card-expense">
+                    <div class="card-icon">💸</div>
+                    <div class="card-content">
+                        <h3>Total Expenses</h3>
+                        <p class="card-amount" id="totalExpenses">₹0.00</p>
+                    </div>
+                </div>
+
+                <!-- Budget Card -->
+                <div class="card card-budget">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-content">
+                        <h3>Budget Limit</h3>
+                        <p class="card-amount" id="budgetLimit">₹0.00</p>
+                    </div>
+                </div>
+
+                <!-- Savings Card -->
+                <div class="card card-savings">
+                    <div class="card-icon">💰</div>
+                    <div class="card-content">
+                        <h3>Savings</h3>
+                        <p class="card-amount" id="totalSavings">₹0.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons Section -->
+        <div class="action-section">
+            <button class="btn btn-action" onclick="showIncomeModal()">+ Add Income</button>
+            <button class="btn btn-action" onclick="showBudgetModal()">🎯 Set Budget</button>
+            <button class="btn btn-action" onclick="showExpenseModal()">+ Add Expense</button>
+        </div>
+
+        <!-- Expense Table Section -->
+        <div class="expense-section">
+            <h2>Expense History</h2>
+            <div class="table-container">
+                <table id="expenseTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">No expenses found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Income Modal -->
+    <div id="incomeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeIncomeModal()">&times;</span>
+            <h2>Add/Update Income</h2>
+            <form id="incomeForm">
+                <div class="form-group">
+                    <label for="income_amount">Monthly Income Amount</label>
+                    <input type="number" id="income_amount" name="amount" step="0.01" placeholder="Enter amount" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Income</button>
+            </form>
+            <div id="incomeMessage" class="message-box"></div>
+        </div>
+    </div>
+
+    <!-- Set Budget Modal -->
+    <div id="budgetModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBudgetModal()">&times;</span>
+            <h2>Set Monthly Budget</h2>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label for="budget_amount">Monthly Budget Limit</label>
+                    <input type="number" id="budget_amount" name="monthly_limit" step="0.01" placeholder="Enter budget limit" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Budget</button>
+            </form>
+            <div id="budgetMessage" class="message-box"></div>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeExpenseModal()">&times;</span>
+            <h2>Add New Expense</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="expense_category">Category</label>
+                    <select id="expense_category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expense_amount">Amount</label>
+                    <input type="number" id="expense_amount" name="amount" step="0.01" placeholder="Enter amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="expense_description">Description</label>
+                    <input type="text" id="expense_description" name="description" placeholder="Enter description (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="expense_date">Date</label>
+                    <input type="date" id="expense_date" name="expense_date" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+            </form>
+            <div id="expenseMessage" class="message-box"></div>
+        </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="editExpenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditExpenseModal()">&times;</span>
+            <h2>Edit Expense</h2>
+            <form id="editExpenseForm">
+                <input type="hidden" id="edit_expense_id" name="expense_id">
+                
+                <div class="form-group">
+                    <label for="edit_expense_category">Category</label>
+                    <select id="edit_expense_category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_expense_amount">Amount</label>
+                    <input type="number" id="edit_expense_amount" name="amount" step="0.01" placeholder="Enter amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_expense_description">Description</label>
+                    <input type="text" id="edit_expense_description" name="description" placeholder="Enter description (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_expense_date">Date</label>
+                    <input type="date" id="edit_expense_date" name="expense_date" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Expense</button>
+            </form>
+            <div id="editExpenseMessage" class="message-box"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
